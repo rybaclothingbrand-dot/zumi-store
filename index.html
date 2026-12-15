@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="standard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZUMI — Магазин гаджетів, аксесуарів та сезонного декору</title>
+  <style>
+    :root {
+      --bg-main: #090D16;
+      --bg-card: #0F172A;
+      --bg-elevated: #131E36;
+      --accent: #00E5FF;
+      --accent-soft: rgba(0, 229, 255, 0.14);
+      --accent-glow: 0 0 24px rgba(0, 229, 255, 0.28);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --success: #10B981;
+      --danger: #F43F5E;
+      --warning: #F59E0B;
+      --radius: 16px;
+    }
+
+    html[data-theme="christmas"] {
+      --bg-main: #07131A;
+      --bg-card: #0D222D;
+      --bg-elevated: #122E3D;
+      --accent: #38F2C8;
+      --accent-soft: rgba(56, 242, 200, 0.16);
+      --accent-glow: 0 0 26px rgba(56, 242, 200, 0.32);
+      --border-subtle: rgba(56, 242, 200, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 13, 22, 0.9);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    html[data-theme="christmas"] header {
+      background: rgba(7, 19, 26, 0.9);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      box-shadow: var(--accent-glow);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #041018;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .plus-btn {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      padding: 0;
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .catalog-dropdown-wrap {
+      position: relative;
+    }
+
+    .catalog-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 250px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      z-index: 45;
+    }
+
+    .catalog-menu.open {
+      display: block;
+    }
+
+    .catalog-menu-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .catalog-menu-item:hover,
+    .catalog-menu-item.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 20px 0 12px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.12), rgba(15, 23, 42, 0.92));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--accent-glow);
+    }
+
+    html[data-theme="christmas"] .hero-card {
+      background: linear-gradient(135deg, rgba(56, 242, 200, 0.16), rgba(13, 34, 45, 0.95));
+    }
+
+    .hero h1 {
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 820px;
+      font-size: 0.94rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+
+    .search-input,
+    .input,
+    .textarea,
+    .select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.94rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .search-input:focus,
+    .input:focus,
+    .textarea:focus,
+    .select:focus {
+      border-color: var(--accent);
+      box-shadow: var(--accent-glow);
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .cat-btn.active,
+    .cat-btn:hover {
+      color: #041018;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: 0.2s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: flex;
+      gap: 6px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .badge-discount {
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+
+    .badge-hit {
+      background: var(--accent);
+      color: #041018;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+
+    .card-img-wrap {
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-elevated);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-count-pill {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(9, 13, 22, 0.8);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .card-cat {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .card-title {
+      font-size: 1.03rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .card-title:hover {
+      color: var(--accent);
+    }
+
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .price-block {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .old-price {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Детальная страница товара */
+    .product-detail {
+      display: none;
+      padding: 18px 0 48px;
+    }
+
+    .product-detail.active {
+      display: block;
+    }
+
+    .detail-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .breadcrumbs {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .detail-main-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .gallery-main-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .gallery-main-img {
+      width: 100%;
+      max-height: 410px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-thumbs {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .gallery-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      object-fit: cover;
+      cursor: pointer;
+      border: 2px solid transparent;
+      opacity: 0.72;
+      transition: 0.2s ease;
+      flex: 0 0 68px;
+    }
+
+    .gallery-thumb.active,
+    .gallery-thumb:hover {
+      border-color: var(--accent);
+      opacity: 1;
+    }
+
+    .detail-info {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .detail-title {
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      font-weight: 800;
+    }
+
+    .promo-banner {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #FCD34D;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .detail-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(140px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .trust-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--text-main);
+    }
+
+    .detail-sections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .detail-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .detail-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    .bullet-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .review-card {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+    }
+
+    .review-stars {
+      color: var(--warning);
+      font-size: 0.82rem;
+      margin: 2px 0 6px;
+    }
+
+    /* Модалки и корзина */
+    .drawer-backdrop,
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 14, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .drawer-backdrop.open,
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-backdrop.cart-mode {
+      justify-content: flex-end;
+      padding: 0;
+    }
+
+    .cart-panel {
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      background: var(--bg-card);
+      border-left: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .modal-panel .panel-header {
+      padding: 0 0 14px;
+      margin-bottom: 16px;
+    }
+
+    .panel-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .cart-item img {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .notice-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    .status-msg {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .status-msg.show {
+      display: block;
+    }
+
+    .status-msg.ok {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6EE7B7;
+    }
+
+    .status-msg.err {
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #FDA4AF;
+    }
+
+    .admin-section {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .photo-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .photo-thumbs-preview {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preview-thumb-card {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .preview-thumb-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .preview-thumb-del {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(2, 6, 14, 0.85);
+      color: #fff;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .admin-product-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 600px) {
+      .btn {
+        padding: 8px 11px;
+        font-size: 0.83rem;
+      }
+      .plus-btn {
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div id="brandLogo" class="brand">
+        <span>ZUMI</span>
+        <span class="brand-badge">NOVA POSHTA • ПІСЛЯПЛАТА</span>
+      </div>
+
+      <div class="header-actions">
+        <div class="catalog-dropdown-wrap">
+          <button id="catalogMenuBtn" class="btn" type="button">☰ Каталог</button>
+          <div id="catalogMenu" class="catalog-menu"></div>
+        </div>
+        <button id="themeToggleBtn" class="btn" type="button">🎄 Тема: Стандарт</button>
+        <button id="openOwnerBtn" class="btn" type="button">🔐 Кабінет власника</button>
+        <button id="openCartBtn" class="btn btn-primary" type="button">
+          🛒 Кошик (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Головна вітрина -->
+    <div id="storefrontView">
+      <section class="hero">
+        <div class="hero-card">
+          <h1 id="heroTitle">ZUMI — швидкі замовлення через TikTok та Telegram</h1>
+          <p id="heroSubtitle">
+            Обирайте товари у каталозі, відкривайте повний опис та фото, вказуйте відділення або поштомат Нової Пошти та оплачуйте лише при отриманні — без передоплати.
+          </p>
+          <div class="hero-tags">
+            <span class="tag">🚚 Доставка: Нова Пошта</span>
+            <span class="tag">💳 Оплата: Накладений платіж при отриманні</span>
+            <span class="tag">🔥 Знижки до 40% на популярні позиції</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls">
+        <input id="searchInput" class="search-input" type="search" placeholder="Пошук товарів за назвою, категорією або описом..." />
+        <div id="categoryList" class="categories"></div>
+      </section>
+
+      <section id="catalogGrid" class="grid"></section>
+    </div>
+
+    <!-- Детальна сторінка товару (у стилі Мегазони) -->
+    <section id="productDetailView" class="product-detail">
+      <div class="detail-top-bar">
+        <button id="backToCatalogBtn" class="btn" type="button">← Назад до каталогу</button>
+        <div id="detailBreadcrumbs" class="breadcrumbs"></div>
+      </div>
+
+      <div id="detailMainContent"></div>
+      <div id="detailExtraSections"></div>
+    </section>
+  </main>
+
+  <!-- Кошик та оформлення замовлення -->
+  <div id="cartDrawer" class="drawer-backdrop cart-mode" aria-hidden="true">
+    <div class="cart-panel">
+      <div class="panel-header">
+        <h3>🛒 Ваш кошик</h3>
+        <button id="closeCartBtn" class="btn" type="button">✕</button>
+      </div>
+      <div class="panel-body">
+        <div id="cartItemsContainer"></div>
+
+        <div class="notice-box">
+          <strong>Оплата та доставка:</strong> Виключно <strong>Нова Пошта</strong> та <strong>накладений платіж при отриманні</strong> (без передоплати).
+        </div>
+
+        <form id="orderForm" class="admin-section" style="margin-bottom:0;">
+          <h4>Швидке оформлення замовлення</h4>
+          <div>
+            <label class="form-label" for="customerName">Ім'я та прізвище *</label>
+            <input id="customerName" class="input" type="text" required placeholder="Наприклад: Олександр Рибкін" />
+          </div>
+          <div>
+            <label class="form-label" for="customerPhone">Телефон *</label>
+            <input id="customerPhone" class="input" type="tel" required placeholder="+380970000000" />
+          </div>
+          <div class="form-grid">
+            <div>
+              <label class="form-label" for="deliveryCity">Місто / Село (Нова Пошта) *</label>
+              <input id="deliveryCity" class="input" type="text" required placeholder="Хмельницький" />
+            </div>
+            <div>
+              <label class="form-label" for="deliveryType">Тип доставки</label>
+              <select id="deliveryType" class="select">
+                <option value="Відділення">Відділення</option>
+                <option value="Поштомат">Поштомат</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="form-label" for="deliveryBranch">Номер відділення або поштомата *</label>
+            <input id="deliveryBranch" class="input" type="text" required placeholder="Наприклад: 5" />
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:6px;">
+            <strong>Разом до сплати при отриманні:</strong>
+            <span id="cartTotal" class="price">0 грн</span>
+          </div>
+
+          <div id="orderStatus" class="status-msg"></div>
+
+          <button id="submitOrderBtn" class="btn btn-primary" type="submit">
+            ✅ Підтвердити замовлення (накладений платіж)
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Кабінет власника -->
+  <div id="ownerModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="panel-header">
+        <h3>🔐 Кабінет власника ZUMI</h3>
+        <button id="closeOwnerBtn" class="btn" type="button">✕</button>
+      </div>
+
+      <div id="ownerAuthBox" class="admin-section">
+        <label class="form-label" for="ownerPassInput">Введіть пароль власника</label>
+        <input id="ownerPassInput" class="input" type="password" placeholder="Пароль кабінету" />
+        <div id="ownerAuthErr" class="status-msg err">Невірний пароль</div>
+        <button id="ownerLoginBtn" class="btn btn-primary" type="button">Увійти</button>
+      </div>
+
+      <div id="ownerPanelContent" style="display:none;">
+        <div class="admin-section">
+          <h4>⚙️ Налаштування Telegram-сповіщень</h4>
+          <div>
+            <label class="form-label" for="webhookUrlInput">URL веб-додатка Google Apps Script</label>
+            <input id="webhookUrlInput" class="input" type="url" />
+          </div>
+          <div>
+            <label class="form-label" for="chatIdInput">Telegram Chat ID</label>
+            <input id="chatIdInput" class="input" type="text" />
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button id="saveWebhookBtn" class="btn btn-primary" type="button">Зберегти налаштування</button>
+            <button id="sendTestOrderBtn" class="btn" type="button">📨 Тестове замовлення в Telegram</button>
+          </div>
+          <div id="ownerStatusMsg" class="status-msg"></div>
+        </div>
+
+        <form id="addProductForm" class="admin-section">
+          <h4>➕ Додати новий товар</h4>
+          <div class="form-grid">
+            <div>
+              <label class="form-label" for="prodName">Назва товару *</label>
+              <input id="prodName" class="input" type="text" required placeholder="Наприклад: Повербанк 30000 mAh" />
+            </div>
+            <div>
+              <label class="form-label" for="prodCategory">Категорія з каталогу *</label>
+              <select id="prodCategory" class="select"></select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label class="form-label" for="prodPrice">Ваша ціна продажу (грн) *</label>
+              <input id="prodPrice" class="input" type="number" min="1" required placeholder="1290" />
+            </div>
+            <div>
+              <label class="form-label" for="prodDiscount">Знижка на картці (%)</label>
+              <select id="prodDiscount" class="select">
+                <option value="30">-30% (стара ціна з націнкою)</option>
+                <option value="35" selected>-35% (стара ціна з націнкою)</option>
+                <option value="40">-40% (стара ціна з націнкою)</option>
+                <option value="25">-25%</option>
+                <option value="50">-50%</option>
+                <option value="0">Без знижки</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="discountCalcHint" class="notice-box" style="font-size:0.82rem;">
+            Вкажіть ціну продажу — система автоматично розрахує закреслену стару ціну зі знижкою.
+          </div>
+
+          <div>
+            <label class="form-label" for="prodImageUrl">Фото: посилання (https://...) або натисніть «+» для завантаження з ПК</label>
+            <div class="photo-input-row">
+              <input id="prodImageUrl" class="input" type="text" placeholder="https://... або оберіть фото через «+»" />
+              <button id="addUrlPhotoBtn" class="btn" type="button">+ URL</button>
+              <button id="pickDevicePhotoBtn" class="btn plus-btn" type="button" title="Завантажити фото з комп'ютера">+</button>
+              <input id="prodDeviceFileInput" type="file" accept="image/*" multiple style="display:none;" />
+            </div>
+          </div>
+
+          <div id="photoThumbsPreview" class="photo-thumbs-preview"></div>
+
+          <div>
+            <label class="form-label" for="prodDesc">Повний опис товару</label>
+            <textarea id="prodDesc" class="textarea" placeholder="Детальний опис, для кого підходить, як використовується..."></textarea>
+          </div>
+
+          <div class="form-grid">
+            <div>
+              <label class="form-label" for="prodBenefits">Переваги (кожна з нового рядка)</label>
+              <textarea id="prodBenefits" class="textarea" placeholder="Швидка зарядка&#10;Компактний розмір&#10;Надійний корпус"></textarea>
+            </div>
+            <div>
+              <label class="form-label" for="prodSpecs">Характеристики (кожна з нового рядка)</label>
+              <textarea id="prodSpecs" class="textarea" placeholder="Ємність: 30000 mAh&#10;Матеріал: ABS-пластик&#10;Гарантія: 14 днів"></textarea>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Додати в каталог</button>
+        </form>
+
+        <div class="admin-section">
+          <h4>📦 Товари в каталозі</h4>
+          <div id="ownerProductsList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyMRKff3KAwpuuMAibuIVM1fA5KdPzm_bE-iCeezn0bDr75G66pFrvzY6MuhwE_u5j2zg/exec';
+    const DEFAULT_CHAT_ID = '8905356004';
+    const OWNER_PASS = 'zumi2026';
+
+    const CATALOG_CATEGORIES = [
+      'Автотовари',
+      'Побутова техніка',
+      'Гаджети та живлення',
+      'Одяг та текстиль',
+      'Дитячі товари',
+      'Госптовари та дім',
+      'Сезонний декор',
+      'Спорттовари',
+      'Сюрприз-бокси',
+      'Краса та догляд'
+    ];
+
+    const STORAGE_KEYS = {
+      theme: 'zumi_theme_v2',
+      cart: 'zumi_cart_v2',
+      products: 'zumi_products_v2',
+      webhook: 'zumi_webhook_url_v2',
+      chatId: 'zumi_chat_id_v2'
+    };
+
+    const INITIAL_PRODUCTS = [
+      {
+        id: 'p1',
+        name: 'Power Bank 30000 mAh PD 22.5W',
+        category: 'Гаджети та живлення',
+        price: 1450,
+        discountPercent: 35,
+        isHit: true,
+        images: [
+          'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Потужний повербанк для смартфонів, роутера та гаджетів під час відключень світла або в дорозі. Підтримує швидку зарядку та має захист від перегріву.',
+        benefits: [
+          'Вистачає на кілька повних циклів заряджання смартфона',
+          'Підходить для живлення Wi-Fi роутера під час відключень',
+          'Зручний корпус та індикація заряду'
+        ],
+        specs: [
+          'Ємність: 30000 mAh',
+          'Потужність: до 22.5W PD',
+          'Оплата: накладений платіж при отриманні'
+        ]
+      },
+      {
+        id: 'p2',
+        name: 'Комплект постільної білизни «Комфорт» Євро',
+        category: 'Одяг та текстиль',
+        price: 890,
+        discountPercent: 40,
+        isHit: true,
+        images: [
+          'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'М’який комплект постільної білизни для спальні: приємний на дотик матеріал, добре тримає форму після прання та створює затишок удома.',
+        benefits: [
+          'Приємна до тіла тканина, не колеться',
+          'Стійкий колір після прання',
+          'Відмінний варіант для дому або на подарунок'
+        ],
+        specs: [
+          'Категорія: одяг та текстиль / постільна білизна',
+          'Доставка: Нова Пошта по Україні',
+          'Перевірка перед відправкою: так'
+        ]
+      },
+      {
+        id: 'p3',
+        name: 'LED-гірлянда «Теплий неон» 10 м',
+        category: 'Сезонний декор',
+        price: 490,
+        discountPercent: 30,
+        isHit: false,
+        images: [
+          'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Святкова LED-гірлянда з теплим рівним світлом для оформлення кімнати, вікна або новорічної зони.',
+        benefits: [
+          'Рівне тепле світіння без різкого мерехтіння',
+          'Довжина 10 м для декору інтер’єру',
+          'Швидка відправка Новою Поштою'
+        ],
+        specs: [
+          'Довжина: 10 м',
+          'Колір світіння: теплий',
+          'Призначення: сезонний декор'
+        ]
+      },
+      {
+        id: 'p4',
+        name: 'Сюрприз-бокс ZUMI «Топ хіт»',
+        category: 'Сюрприз-бокси',
+        price: 890,
+        discountPercent: 35,
+        isHit: true,
+        images: [
+          'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80'
+        ],
+        description: 'Набір корисних та трендових речей у подарунковій коробці. Оплата при отриманні на відділенні або у поштоматі Нової Пошти.',
+        benefits: [
+          'Готовий подарунковий формат',
+          'Підібрані популярні позиції',
+          'Без передоплати — огляд при отриманні'
+        ],
+        specs: [
+          'Формат: сюрприз-бокс',
+          'Доставка: Нова Пошта (1–3 дні)',
+          'Оплата: післяплата'
+        ]
+      }
+    ];
+
+    const SAMPLE_REVIEWS = [
+      { author: 'Олександр', date: '2026-12-10', text: 'Замовляв з оплатою при отриманні, прийшло швидко, усе відповідає опису.' },
+      { author: 'Марина', date: '2026-12-08', text: 'Гарна ціна зі знижкою, зручно оформили через Нову Пошту без передоплати.' },
+      { author: 'Андрій', date: '2026-12-04', text: 'Товар упакований акуратно, перевірив на пошті та забрав.' }
+    ];
+
+    let state = {
+      theme: localStorage.getItem(STORAGE_KEYS.theme) || 'standard',
+      category: 'Усі',
+      search: '',
+      activeProductId: null,
+      activeGalleryIndex: 0,
+      cart: JSON.parse(localStorage.getItem(STORAGE_KEYS.cart) || '[]'),
+      products: JSON.parse(localStorage.getItem(STORAGE_KEYS.products) || 'null') || INITIAL_PRODUCTS,
+      webhookUrl: localStorage.getItem(STORAGE_KEYS.webhook) || DEFAULT_WEBHOOK_URL,
+      chatId: localStorage.getItem(STORAGE_KEYS.chatId) || DEFAULT_CHAT_ID,
+      ownerAuthed: false,
+      draftPhotos: []
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.theme, state.theme);
+      localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(state.cart));
+      localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(state.products));
+      localStorage.setItem(STORAGE_KEYS.webhook, state.webhookUrl);
+      localStorage.setItem(STORAGE_KEYS.chatId, state.chatId);
+    }
+
+    function calcOldPrice(salePrice, discountPercent) {
+      const price = Number(salePrice) || 0;
+      const disc = Number(discountPercent) || 0;
+      if (disc <= 0 || disc >= 95 || price <= 0) return null;
+      return Math.round(price / (1 - disc / 100));
+    }
+
+    function getProductImages(prod) {
+      if (Array.isArray(prod.images) && prod.images.length) return prod.images;
+      if (prod.imageUrl) return [prod.imageUrl];
+      return ['https://placehold.co/800x600/0F172A/00E5FF?text=ZUMI'];
+    }
+
+    function applyTheme() {
+      const isChristmas = state.theme === 'christmas';
+      document.documentElement.setAttribute('data-theme', isChristmas ? 'christmas' : 'standard');
+      document.getElementById('themeToggleBtn').textContent = isChristmas
+        ? '🎄 Тема: Новорічна'
+        : '⚡ Тема: Стандарт';
+      document.getElementById('heroTitle').textContent = isChristmas
+        ? '🎄 ZUMI — Новорічні знижки, гаджети та товари для дому'
+        : 'ZUMI — швидкі замовлення через TikTok та Telegram';
+    }
+
+    function populateCategorySelect() {
+      const select = document.getElementById('prodCategory');
+      select.innerHTML = CATALOG_CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+
+    function renderCategories() {
+      const allCats = ['Усі', ...CATALOG_CATEGORIES];
+      const container = document.getElementById('categoryList');
+      container.innerHTML = '';
+
+      allCats.forEach(cat => {
+        const count = cat === 'Усі'
+          ? state.products.length
+          : state.products.filter(p => p.category === cat).length;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-btn' + (state.category === cat ? ' active' : '');
+        btn.textContent = count > 0 ? `${cat} (${count})` : cat;
+        btn.addEventListener('click', () => {
+          state.category = cat;
+          showStorefront();
+          renderCategories();
+          renderCatalog();
+          renderCatalogMenu();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderCatalogMenu() {
+      const menu = document.getElementById('catalogMenu');
+      const allCats = ['Усі', ...CATALOG_CATEGORIES];
+      menu.innerHTML = '';
+
+      allCats.forEach(cat => {
+        const count = cat === 'Усі'
+          ? state.products.length
+          : state.products.filter(p => p.category === cat).length;
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'catalog-menu-item' + (state.category === cat ? ' active' : '');
+        item.innerHTML = `<span>${cat}</span><span style="color:var(--text-muted); font-size:0.8rem;">${count}</span>`;
+        item.addEventListener('click', () => {
+          state.category = cat;
+          menu.classList.remove('open');
+          showStorefront();
+          renderCategories();
+          renderCatalog();
+          renderCatalogMenu();
+        });
+        menu.appendChild(item);
+      });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = state.products.filter(item => {
+        const matchCat = state.category === 'Усі' || item.category === state.category;
+        const matchSearch =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          (item.description || '').toLowerCase().includes(q) ||
+          (item.category || '').toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; padding: 20px; border-radius: 14px; background: var(--bg-card); border: 1px solid var(--border-subtle);">
+            <p style="color:var(--text-muted); margin-bottom:10px;">У категорії «${state.category}» поки немає товарів за обраним фільтром.</p>
+            <button id="resetFilterBtn" class="btn" type="button">Показати всі товари</button>
+          </div>
+        `;
+        const resetBtn = document.getElementById('resetFilterBtn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            state.category = 'Усі';
+            state.search = '';
+            document.getElementById('searchInput').value = '';
+            renderCategories();
+            renderCatalog();
+            renderCatalogMenu();
+          });
+        }
+        return;
+      }
+
+      grid.innerHTML = '';
+      filtered.forEach(item => {
+        const imgs = getProductImages(item);
+        const oldPrice = calcOldPrice(item.price, item.discountPercent);
+        const card = document.createElement('article');
+        card.className = 'card';
+
+        card.innerHTML = `
+          <div class="card-badges">
+            ${item.discountPercent ? `<span class="badge-discount">-${item.discountPercent}%</span>` : ''}
+            ${item.isHit ? `<span class="badge-hit">ХІТ</span>` : ''}
+          </div>
+          <div class="card-img-wrap" data-open-id="${item.id}">
+            <img class="card-img" src="${imgs[0]}" alt="${item.name}" loading="lazy" />
+            ${imgs.length > 1 ? `<span class="photo-count-pill">📷 ${imgs.length}</span>` : ''}
+          </div>
+          <div class="card-body">
+            <span class="card-cat">${item.category || 'Товар'}</span>
+            <h3 class="card-title" data-open-id="${item.id}">${item.name}</h3>
+            <p class="card-desc">${item.description || ''}</p>
+            <div class="price-block">
+              <span class="price">${Number(item.price)} грн</span>
+              ${oldPrice ? `<span class="old-price">${oldPrice} грн</span>` : ''}
+            </div>
+            <div class="card-footer">
+              <button class="btn" type="button" data-open-id="${item.id}">Детальніше</button>
+              <button class="btn btn-primary" type="button" data-add-id="${item.id}">В кошик</button>
+            </div>
+          </div>
+        `;
+
+        card.querySelectorAll('[data-open-id]').forEach(el => {
+          el.addEventListener('click', () => openProductDetail(item.id));
+        });
+        card.querySelector('[data-add-id]').addEventListener('click', () => addToCart(item.id, false));
+        grid.appendChild(card);
+      });
+    }
+
+    function showStorefront() {
+      state.activeProductId = null;
+      document.getElementById('storefrontView').style.display = 'block';
+      document.getElementById('productDetailView').classList.remove('active');
+    }
+
+    function openProductDetail(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+
+      state.activeProductId = productId;
+      state.activeGalleryIndex = 0;
+
+      document.getElementById('storefrontView').style.display = 'none';
+      document.getElementById('productDetailView').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      renderProductDetail();
+    }
+
+    function renderProductDetail() {
+      const prod = state.products.find(p => p.id === state.activeProductId);
+      if (!prod) return showStorefront();
+
+      const imgs = getProductImages(prod);
+      const activeImg = imgs[state.activeGalleryIndex] || imgs[0];
+      const oldPrice = calcOldPrice(prod.price, prod.discountPercent);
+
+      document.getElementById('detailBreadcrumbs').textContent =
+        `Головна / ${prod.category || 'Каталог'} / ${prod.name}`;
+
+      document.getElementById('detailMainContent').innerHTML = `
+        <div class="detail-main-grid">
+          <div>
+            <div class="gallery-main-wrap">
+              <div class="card-badges">
+                ${prod.discountPercent ? `<span class="badge-discount">-${prod.discountPercent}%</span>` : ''}
+                ${prod.isHit ? `<span class="badge-hit">ТОП ПРОДАЖІВ</span>` : ''}
+              </div>
+              <img id="mainDetailImg" class="gallery-main-img" src="${activeImg}" alt="${prod.name}" />
+            </div>
+            ${imgs.length > 1 ? `
+              <div class="gallery-thumbs">
+                ${imgs.map((src, i) => `
+                  <img class="gallery-thumb ${i === state.activeGalleryIndex ? 'active' : ''}" src="${src}" data-thumb-idx="${i}" alt="Фото ${i + 1}" />
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="detail-info">
+            <span class="card-cat">${prod.category || 'Каталог'}</span>
+            <h1 class="detail-title">${prod.name}</h1>
+
+            ${prod.discountPercent ? `
+              <div class="promo-banner">
+                🔥 Діє знижка -${prod.discountPercent}%! Оплата при отриманні після огляду — без передоплати.
+              </div>
+            ` : ''}
+
+            <div class="price-block">
+              <span class="price" style="font-size:1.55rem;">${Number(prod.price)} грн</span>
+              ${oldPrice ? `<span class="old-price" style="font-size:1.05rem;">${oldPrice} грн</span>` : ''}
+            </div>
+
+            <p style="color:var(--text-muted); font-size:0.95rem;">${prod.description || 'Опис товару уточнюється.'}</p>
+
+            <div class="detail-actions">
+              <button id="buyNowDetailBtn" class="btn btn-primary" type="button" style="flex:1; min-width:190px;">
+                ⚡ Купити зараз (післяплата)
+              </button>
+              <button id="addCartDetailBtn" class="btn" type="button">
+                🛒 Додати в кошик
+              </button>
+            </div>
+
+            <div class="trust-grid">
+              <div class="trust-item">✓ Оплата при отриманні</div>
+              <div class="trust-item">✓ Доставка Нова Пошта 1–3 дні</div>
+              <div class="trust-item">✓ Перевірка перед відправкою</div>
+              <div class="trust-item">✓ Без передоплати</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('[data-thumb-idx]').forEach(thumb => {
+        thumb.addEventListener('click', () => {
+          state.activeGalleryIndex = Number(thumb.getAttribute('data-thumb-idx'));
+          renderProductDetail();
+        });
+      });
+
+      document.getElementById('buyNowDetailBtn').addEventListener('click', () => addToCart(prod.id, true));
+      document.getElementById('addCartDetailBtn').addEventListener('click', () => addToCart(prod.id, false));
+
+      const benefitsList = (prod.benefits && prod.benefits.length)
+        ? prod.benefits
+        : ['Зручний у щоденному використанні', 'Швидка відправка Новою Поштою', 'Оплата після огляду на пошті'];
+
+      const specsList = (prod.specs && prod.specs.length)
+        ? prod.specs
+        : [`Категорія: ${prod.category || 'Товар'}`, `Ціна: ${Number(prod.price)} грн`, 'Оплата: накладений платіж'];
+
+      const recommended = state.products.filter(p => p.id !== prod.id).slice(0, 4);
+
+      document.getElementById('detailExtraSections').innerHTML = `
+        <div class="detail-sections-grid">
+          <div class="detail-box">
+            <h3>✅ Переваги</h3>
+            <ul class="bullet-list">
+              ${benefitsList.map(b => `<li>${b}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="detail-box">
+            <h3>📋 Характеристики</h3>
+            <ul class="bullet-list">
+              ${specsList.map(s => `<li>${s}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+
+        <div class="detail-box" style="margin-bottom:20px;">
+          <h3>⭐ Відгуки покупців</h3>
+          <div class="reviews-grid">
+            ${SAMPLE_REVIEWS.map(r => `
+              <div class="review-card">
+                <div style="display:flex; justify-content:space-between; font-weight:700;">
+                  <span>${r.author}</span>
+                  <span style="color:var(--text-muted); font-size:0.76rem; font-weight:400;">${r.date}</span>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <p style="color:var(--text-muted);">${r.text}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        ${recommended.length ? `
+          <div class="detail-box">
+            <h3>💡 Інші товари в каталозі</h3>
+            <div class="grid" style="margin-top:12px; margin-bottom:0;">
+              ${recommended.map(rec => {
+                const recImgs = getProductImages(rec);
+                const recOld = calcOldPrice(rec.price, rec.discountPercent);
+                return `
+                  <article class="card">
+                    <div class="card-img-wrap" data-rec-id="${rec.id}">
+                      <img class="card-img" src="${recImgs[0]}" alt="${rec.name}" loading="lazy" />
+                    </div>
+                    <div class="card-body">
+                      <span class="card-cat">${rec.category || 'Товар'}</span>
+                      <h4 class="card-title" data-rec-id="${rec.id}">${rec.name}</h4>
+                      <div class="price-block">
+                        <span class="price">${Number(rec.price)} грн</span>
+                        ${recOld ? `<span class="old-price">${recOld} грн</span>` : ''}
+                      </div>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+
+      document.querySelectorAll('[data-rec-id]').forEach(el => {
+        el.addEventListener('click', () => openProductDetail(el.getAttribute('data-rec-id')));
+      });
+    }
+
+    function addToCart(productId, shouldOpenCart = true) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      const imgs = getProductImages(prod);
+      const existing = state.cart.find(c => c.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          id: prod.id,
+          name: prod.name,
+          price: Number(prod.price),
+          imageUrl: imgs[0] || '',
+          qty: 1
+        });
+      }
+      saveState();
+      renderCart();
+      if (shouldOpenCart) openCart();
+    }
+
+    function changeQty(productId, delta) {
+      const idx = state.cart.findIndex(c => c.id === productId);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      saveState();
+      renderCart();
+    }
+
+    function getCartTotal() {
+      return state.cart.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
+    }
+
+    function renderCart() {
+      const totalQty = state.cart.reduce((sum, item) => sum + Number(item.qty), 0);
+      document.getElementById('cartCount').textContent = totalQty;
+      document.getElementById('cartTotal').textContent = `${getCartTotal()} грн`;
+
+      const container = document.getElementById('cartItemsContainer');
+      if (!state.cart.length) {
+        container.innerHTML = '<p style="color:var(--text-muted);">Кошик порожній. Додайте товар із каталогу.</p>';
+        return;
+      }
+
+      container.innerHTML = '';
+      state.cart.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        const safeImg = item.imageUrl || 'https://placehold.co/120x120/0F172A/00E5FF?text=ZUMI';
+        row.innerHTML = `
+          <img src="${safeImg}" alt="${item.name}" />
+          <div class="cart-item-info">
+            <div class="cart-item-title">${item.name}</div>
+            <div style="font-size:0.84rem; color:var(--text-muted);">${item.price} грн × ${item.qty} = <strong>${item.price * item.qty} грн</strong></div>
+            <div class="qty-controls">
+              <button class="qty-btn" type="button" data-dec="${item.id}">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" type="button" data-inc="${item.id}">+</button>
+            </div>
+          </div>
+        `;
+        row.querySelector('[data-dec]').addEventListener('click', () => changeQty(item.id, -1));
+        row.querySelector('[data-inc]').addEventListener('click', () => changeQty(item.id, 1));
+        container.appendChild(row);
+      });
+    }
+
+    function openCart() {
+      document.getElementById('cartDrawer').classList.add('open');
+    }
+
+    function closeCart() {
+      document.getElementById('cartDrawer').classList.remove('open');
+    }
+
+    function showStatus(el, type, text) {
+      el.className = `status-msg show ${type}`;
+      el.textContent = text;
+    }
+
+    async function sendOrderToTelegram(payload) {
+      const url = (state.webhookUrl || DEFAULT_WEBHOOK_URL).trim();
+      if (!url) {
+        throw new Error('Не вказано URL веб-додатка Google Apps Script.');
+      }
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    document.getElementById('orderForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('orderStatus');
+      const submitBtn = document.getElementById('submitOrderBtn');
+
+      if (!state.cart.length) {
+        showStatus(statusEl, 'err', 'Спочатку додайте хоча б один товар у кошик.');
+        return;
+      }
+
+      const payload = {
+        customerName: document.getElementById('customerName').value.trim(),
+        phone: document.getElementById('customerPhone').value.trim(),
+        city: document.getElementById('deliveryCity').value.trim(),
+        deliveryType: document.getElementById('deliveryType').value,
+        branch: document.getElementById('deliveryBranch').value.trim(),
+        paymentMethod: 'Накладений платіж при отриманні',
+        items: state.cart.map(item => ({
+          name: item.name,
+          qty: Number(item.qty),
+          price: Number(item.price),
+          imageUrl: /^https?:\/\//i.test(item.imageUrl || '') ? item.imageUrl : ''
+        })),
+        total: getCartTotal()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Відправляємо замовлення...';
+
+      try {
+        await sendOrderToTelegram(payload);
+        state.cart = [];
+        saveState();
+        renderCart();
+        document.getElementById('orderForm').reset();
+        showStatus(
+          statusEl,
+          'ok',
+          'Замовлення відправлено! Оплата — при отриманні на Новій Пошті (без передоплати).'
+        );
+      } catch (err) {
+        showStatus(statusEl, 'err', `Помилка відправки: ${err.message}`);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '✅ Підтвердити замовлення (накладений платіж)';
+      }
+    });
+
+    // Робота з фото з комп'ютера через "+" та посиланнями
+    function compressImageFile(file, maxWidth = 800, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => reject(new Error('Не вдалося прочитати зображення.'));
+          img.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error('Помилка читання файлу.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderDraftPhotosPreview() {
+      const box = document.getElementById('photoThumbsPreview');
+      box.innerHTML = '';
+      state.draftPhotos.forEach((src, idx) => {
+        const card = document.createElement('div');
+        card.className = 'preview-thumb-card';
+        card.innerHTML = `
+          <img src="${src}" alt="Фото ${idx + 1}" />
+          <button class="preview-thumb-del" type="button" title="Видалити">✕</button>
+        `;
+        card.querySelector('.preview-thumb-del').addEventListener('click', () => {
+          state.draftPhotos.splice(idx, 1);
+          renderDraftPhotosPreview();
+        });
+        box.appendChild(card);
+      });
+    }
+
+    document.getElementById('pickDevicePhotoBtn').addEventListener('click', () => {
+      document.getElementById('prodDeviceFileInput').click();
+    });
+
+    document.getElementById('prodDeviceFileInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      const statusEl = document.getElementById('ownerStatusMsg');
+      for (const file of files) {
+        try {
+          const compressed = await compressImageFile(file);
+          state.draftPhotos.push(compressed);
+        } catch (err) {
+          showStatus(statusEl, 'err', err.message);
+        }
+      }
+      e.target.value = '';
+      renderDraftPhotosPreview();
+    });
+
+    document.getElementById('addUrlPhotoBtn').addEventListener('click', () => {
+      const input = document.getElementById('prodImageUrl');
+      const url = input.value.trim();
+      if (!url) return;
+      state.draftPhotos.push(url);
+      input.value = '';
+      renderDraftPhotosPreview();
+    });
+
+    function updateDiscountHint() {
+      const price = Number(document.getElementById('prodPrice').value);
+      const disc = Number(document.getElementById('prodDiscount').value);
+      const hint = document.getElementById('discountCalcHint');
+      if (price > 0 && disc > 0) {
+        const oldPrice = calcOldPrice(price, disc);
+        hint.innerHTML = `На картці буде: <strong>-${disc}%</strong>, ціна <strong>${price} грн</strong> замість закресленої <strong>${oldPrice} грн</strong>.`;
+      } else {
+        hint.textContent = 'Вкажіть ціну продажу — система автоматично розрахує закреслену стару ціну зі знижкою.';
+      }
+    }
+
+    document.getElementById('prodPrice').addEventListener('input', updateDiscountHint);
+    document.getElementById('prodDiscount').addEventListener('change', updateDiscountHint);
+
+    // Кабінет власника
+    function openOwner() {
+      document.getElementById('ownerModal').classList.add('open');
+      if (state.ownerAuthed) {
+        syncOwnerInputs();
+      }
+    }
+
+    function closeOwner() {
+      document.getElementById('ownerModal').classList.remove('open');
+    }
+
+    function syncOwnerInputs() {
+      document.getElementById('ownerAuthBox').style.display = 'none';
+      document.getElementById('ownerPanelContent').style.display = 'block';
+      document.getElementById('webhookUrlInput').value = state.webhookUrl;
+      document.getElementById('chatIdInput').value = state.chatId;
+      renderOwnerProducts();
+    }
+
+    function renderOwnerProducts() {
+      const list = document.getElementById('ownerProductsList');
+      list.innerHTML = '';
+      state.products.forEach(prod => {
+        const row = document.createElement('div');
+        row.className = 'admin-product-row';
+        row.innerHTML = `
+          <div>
+            <strong>${prod.name}</strong>
+            <div style="color:var(--text-muted); font-size:0.8rem;">
+              ${prod.category} • ${prod.price} грн ${prod.discountPercent ? `(-${prod.discountPercent}%)` : ''}
+            </div>
+          </div>
+          <button class="btn" type="button" data-del-id="${prod.id}">Видалити</button>
+        `;
+        row.querySelector('[data-del-id]').addEventListener('click', () => {
+          state.products = state.products.filter(p => p.id !== prod.id);
+          saveState();
+          renderCategories();
+          renderCatalog();
+          renderCatalogMenu();
+          renderOwnerProducts();
+        });
+        list.appendChild(row);
+      });
+    }
+
+    document.getElementById('ownerLoginBtn').addEventListener('click', () => {
+      const pass = document.getElementById('ownerPassInput').value;
+      const errEl = document.getElementById('ownerAuthErr');
+      if (pass === OWNER_PASS) {
+        errEl.classList.remove('show');
+        state.ownerAuthed = true;
+        syncOwnerInputs();
+      } else {
+        errEl.classList.add('show');
+      }
+    });
+
+    document.getElementById('saveWebhookBtn').addEventListener('click', () => {
+      state.webhookUrl = document.getElementById('webhookUrlInput').value.trim() || DEFAULT_WEBHOOK_URL;
+      state.chatId = document.getElementById('chatIdInput').value.trim() || DEFAULT_CHAT_ID;
+      saveState();
+      showStatus(document.getElementById('ownerStatusMsg'), 'ok', 'Налаштування збережено.');
+    });
+
+    document.getElementById('sendTestOrderBtn').addEventListener('click', async () => {
+      const statusEl = document.getElementById('ownerStatusMsg');
+      const sample = state.products[0] || { name: 'Тестовий товар ZUMI', price: 990, images: [] };
+      const sampleImgs = getProductImages(sample);
+      try {
+        await sendOrderToTelegram({
+          customerName: 'Тестовий клієнт (Кабінет власника)',
+          phone: '+380970000000',
+          city: 'Хмельницький',
+          deliveryType: 'Відділення',
+          branch: '1',
+          paymentMethod: 'Накладений платіж при отриманні',
+          items: [{
+            name: sample.name,
+            qty: 1,
+            price: Number(sample.price),
+            imageUrl: /^https?:\/\//i.test(sampleImgs[0] || '') ? sampleImgs[0] : ''
+          }],
+          total: Number(sample.price)
+        });
+        showStatus(statusEl, 'ok', 'Тестове замовлення відправлено в @zumi_order_bot.');
+      } catch (err) {
+        showStatus(statusEl, 'err', `Помилка тесту: ${err.message}`);
+      }
+    });
+
+    document.getElementById('addProductForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('ownerStatusMsg');
+      const typedUrl = document.getElementById('prodImageUrl').value.trim();
+      const images = [...state.draftPhotos];
+      if (typedUrl) images.unshift(typedUrl);
+
+      const benefits = document.getElementById('prodBenefits').value
+        .split('\n').map(s => s.trim()).filter(Boolean);
+      const specs = document.getElementById('prodSpecs').value
+        .split('\n').map(s => s.trim()).filter(Boolean);
+
+      const newProd = {
+        id: 'p_' + Date.now(),
+        name: document.getElementById('prodName').value.trim(),
+        category: document.getElementById('prodCategory').value,
+        price: Number(document.getElementById('prodPrice').value),
+        discountPercent: Number(document.getElementById('prodDiscount').value),
+        isHit: true,
+        images,
+        description: document.getElementById('prodDesc').value.trim(),
+        benefits,
+        specs
+      };
+
+      state.products.unshift(newProd);
+      try {
+        saveState();
+      } catch (err) {
+        state.products.shift();
+        showStatus(
+          statusEl,
+          'err',
+          'Переповнено пам’ять браузера (localStorage). Видаліть старі товари або використайте посилання на фото.'
+        );
+        return;
+      }
+
+      state.draftPhotos = [];
+      renderDraftPhotosPreview();
+      updateDiscountHint();
+      renderCategories();
+      renderCatalog();
+      renderCatalogMenu();
+      renderOwnerProducts();
+      e.target.reset();
+      showStatus(statusEl, 'ok', 'Товар додано в каталог.');
+    });
+
+    document.getElementById('brandLogo').addEventListener('click', () => {
+      state.category = 'Усі';
+      showStorefront();
+      renderCategories();
+      renderCatalog();
+      renderCatalogMenu();
+    });
+
+    document.getElementById('backToCatalogBtn').addEventListener('click', showStorefront);
+
+    document.getElementById('catalogMenuBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('catalogMenu').classList.toggle('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      const menu = document.getElementById('catalogMenu');
+      if (!menu.contains(e.target) && e.target.id !== 'catalogMenuBtn') {
+        menu.classList.remove('open');
+      }
+    });
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      state.theme = state.theme === 'christmas' ? 'standard' : 'christmas';
+      saveState();
+      applyTheme();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderCatalog();
+    });
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    document.getElementById('cartDrawer').addEventListener('click', (e) => {
+      if (e.target.id === 'cartDrawer') closeCart();
+    });
+
+    document.getElementById('openOwnerBtn').addEventListener('click', openOwner);
+    document.getElementById('closeOwnerBtn').addEventListener('click', closeOwner);
+    document.getElementById('ownerModal').addEventListener('click', (e) => {
+      if (e.target.id === 'ownerModal') closeOwner();
+    });
+
+    populateCategorySelect();
+    applyTheme();
+    renderCategories();
+    renderCatalog();
+    renderCatalogMenu();
+    renderCart();
+  </script>
+</body>
+</html>
