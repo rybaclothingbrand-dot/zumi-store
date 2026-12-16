@@ -1877,7 +1877,7 @@
         category: document.getElementById('prodCategory').value,
         price: Number(document.getElementById('prodPrice').value),
         discountPercent: Number(document.getElementById('prodDiscount').value),
-        isHit: true,
+        isHit: false,
         images,
         description: document.getElementById('prodDesc').value.trim(),
         benefits,
@@ -1952,7 +1952,13 @@
     document.getElementById('ownerModal').addEventListener('click', (e) => {
       if (e.target.id === 'ownerModal') closeOwner();
     });
-
+function resetSearchField() {
+      state.search = '';
+      const el = document.getElementById('searchInput');
+      if (el) el.value = '';
+    }
+    resetSearchField();
+    window.addEventListener('pageshow', resetSearchField);
     populateCategorySelect();
     applyTheme();
     renderCategories();
